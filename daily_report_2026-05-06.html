@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LS001 Daily Report — 2026-05-06</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: #e8ecf1; color: #1a1a2e; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height:1.7; }
+.container { max-width:1200px; margin:0 auto; padding:24px; }
+.header { background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 100%); text-align:center; padding:48px 24px; border-radius:20px; margin-bottom:28px; box-shadow:0 4px 24px rgba(0,0,0,0.2); }
+.header h1 { font-size:2.4em; color:#00f5ff; text-shadow:0 0 30px rgba(0,245,255,0.4); margin-bottom:12px; }
+.header .date { font-size:1.15em; color:#8899bb; }
+.grade { display:inline-block; padding:6px 20px; border-radius:24px; font-weight:bold; margin:10px 5px; font-size:0.9em; }
+.grade-B { background:rgba(0,230,118,0.12); color:#00e676; border:1px solid #00e676; }
+.section { background:#ffffff; border-radius:16px; padding:28px; margin-bottom:24px; box-shadow:0 2px 12px rgba(0,0,0,0.06); border:1px solid #e0e4ea; }
+.section h2 { color:#0a1628; font-size:1.5em; margin-bottom:18px; border-bottom:3px solid #4f9cf5; padding-bottom:10px; display:flex; align-items:center; gap:8px; }
+.section h3 { color:#2c3e50; font-size:1.1em; margin:20px 0 10px; font-weight:600; }
+.chart-box { background:#f8fafc; border-radius:12px; padding:16px; margin:12px 0; border:1px solid #e0e4ea; text-align:center; }
+.chart-box img { max-width:100%; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.chart-box .caption { color:#778899; font-size:0.85em; margin-top:8px; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; }
+.metric { background:#f8fafc; border-radius:12px; padding:18px 14px; text-align:center; border:1px solid #e0e4ea; transition:transform 0.15s; }
+.metric:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+.metric .value { font-size:1.9em; font-weight:bold; color:#1a1a2e; }
+.metric .label { font-size:0.82em; color:#8899aa; margin-top:4px; font-weight:500; }
+.metric.warn .value { color:#e65100; }
+.metric.danger .value { color:#c62828; }
+.metric.good .value { color:#2e7d32; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.9em; }
+th { background:#f0f4f8; color:#1a1a2e; padding:12px 14px; text-align:left; border-bottom:3px solid #4f9cf5; font-weight:600; }
+td { padding:10px 14px; border-bottom:1px solid #e8ecf1; }
+tr:hover td { background:#f0f7ff; }
+tr:nth-child(even) td { background:#fafbfc; }
+tr:hover td { background:#e3f0ff !important; }
+.conclusion { background:linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%); border-left:4px solid #4f9cf5; padding:18px 22px; border-radius:0 12px 12px 0; margin:16px 0; }
+.conclusion p { margin:6px 0; line-height:1.7; }
+.action { padding:10px 18px; border-radius:10px; margin:6px 0; font-size:0.92em; }
+.action b { font-size:1.0em; }
+.action.P0 { background:#fff5f5; border-left:4px solid #c62828; color:#5f2120; }
+.action.P1 { background:#fff8f0; border-left:4px solid #e65100; color:#663c00; }
+.action.P2 { background:#f0faf5; border-left:4px solid #2e7d32; color:#1b5e20; }
+.action.P3 { background:#f0f7ff; border-left:4px solid #0277bd; color:#014361; }
+.footer { text-align:center; padding:30px; color:#8899aa; font-size:0.85em; border-top:1px solid #e0e4ea; margin-top:30px; }
+.status-ok { color:#2e7d32; }
+.status-warn { color:#e65100; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>🎰 LS001 翻瓶盖 每日用户行为与策略风控分析报告</h1>
+  <div class="date">📅 2026-05-06  |  分析时间: 2026-05-07 15:55  |  ⚡ 真实玩家数据（已排除 6 个测试号）</div>
+  <div class="grade grade-B">📊 数据等级: B — 有注单 + 输赢金额（派奖金额），可分析真实 GGR/RTP/策略，但无余额字段，回撤仅用累计输赢近似</div>
+</div>
+
+<!-- 1. One-line Conclusion -->
+<div class="section">
+  <h2>📌 一句话结论</h2>
+  <div class="conclusion">
+    <p>📊 <b>今日产品表现：</b>332 名玩家完成 10584 笔注单，总流水 75,556，平台 GGR 5,265，RTP 93.03%，Hold 6.97%。</p>
+    <p>👥 <b>GGR 主力：</b>中高注码玩家贡献主要 GGR。中位投注额 2，1比索注单占比 38.9%。</p>
+    <p>🎯 <b>策略空间：</b>主要呈现固定注码和温和递进策略，疑似马丁格尔玩家 10 人，亟需产品引导健康策略。</p>
+    <p>⚠️ <b>风险判断：</b>发现追损/倍投信号，高流水高 RTP 玩家 8 人需关注。</p>
+    <p>💡 <b>最重要建议：</b>引导 1比索玩家阶梯升注，增加半压注/奥斯卡磨法按钮，对马丁格尔玩家设 session exposure cap。</p>
+  </div>
+</div>
+
+<!-- 2. Data Quality -->
+<div class="section">
+  <h2>🔍 数据质量检查</h2>
+  <table>
+    <tr><th>检查项</th><th>结果</th><th>状态</th></tr>
+    <tr><td>原始文件行数</td><td>13,850</td><td>✅</td></tr>
+    <tr><td>本报告口径</td><td>10,584（排除 6 个测试号后）</td><td>✅ 真实玩家数据</td></tr>
+    <tr><td>重复注单</td><td>0 笔</td><td>✅</td></tr>
+    <tr><td>时间范围</td><td>2026-05-06 00:00:05 ~ 2026-05-06 23:59:59</td><td>✅ 完整全天</td></tr>
+    <tr><td>输赢金额可用</td><td>非空字段 3995/10584</td><td>✅ B级数据</td></tr>
+    <tr><td>订单状态</td><td>全部 13,850 笔已结算</td><td>✅</td></tr>
+    <tr><td>字段缺失</td><td>无余额前后/帐变/Bonus状态</td><td>⚠️ 限制回撤/Bonus分析</td></tr>
+  </table>
+  
+  <h3>🔬 测试账号对比（含 vs 不含测试号）</h3>
+  <table>
+    <tr><th>口径</th><th>注单数</th><th>总投注额</th><th>派奖金额</th><th>平台GGR</th><th>RTP</th><th>Hold</th></tr>
+    <tr style="background:#fff8e1;">
+      <td><b>📦 后台全量</b>（含 6 个测试号）</td>
+      <td><b>13,850</b></td>
+      <td><b>94,221</b></td>
+      <td>84,158</td>
+      <td><b>+10,063</b></td>
+      <td>89.32%</td>
+      <td>10.68%</td>
+    </tr>
+    <tr style="background:#ffebee;">
+      <td>🧪 仅测试号（bptestam001 等 6 个）</td>
+      <td>3,266</td>
+      <td>18,665</td>
+      <td>13,867</td>
+      <td style="color:#c62828;">+4,799</td>
+      <td style="color:#c62828;">74.29%</td>
+      <td>25.71%</td>
+    </tr>
+    <tr style="background:#e8f5e9;">
+      <td><b>✅ 真实玩家</b>（本报告口径）</td>
+      <td><b>10,584</b></td>
+      <td><b>75,556</b></td>
+      <td>70,291</td>
+      <td><b>+5,265</b></td>
+      <td><b>93.03%</b></td>
+      <td>6.97%</td>
+    </tr>
+  </table>
+  <p style="margin-top:8px;color:#555;">
+    ⚠️ 测试号贡献了 <b>47.7%</b> 的平台 GGR（4,799 / 10,063），但仅占 23.6% 的注单量。测试号 RTP 仅 74.29%，说明它们在持续大额输钱，<b>严重扭曲真实指标</b>。
+    排除后，真实玩家 RTP 从 89.32% 升至 93.03%，接近理论值 94.2%。后台看板如显示 89% RTP，即为含测试号数据。
+  </p>
+</div>
+
+<!-- 3. Core Metrics -->
+<div class="section">
+  <h2>📈 核心经营指标</h2>
+  <div class="metrics">
+    <div class="metric"><div class="value">332</div><div class="label">活跃用户</div></div>
+    <div class="metric"><div class="value">10,584</div><div class="label">总注单</div></div>
+    <div class="metric"><div class="value">75,556</div><div class="label">总流水</div></div>
+    <div class="metric good"><div class="value">5,265</div><div class="label">平台 GGR</div></div>
+    <div class="metric good"><div class="value">93.03%</div><div class="label">实际 RTP</div></div>
+    <div class="metric good"><div class="value">6.97%</div><div class="label">平台 Hold</div></div>
+    <div class="metric"><div class="value">7.1</div><div class="label">平均投注额</div></div>
+    <div class="metric"><div class="value">2</div><div class="label">中位投注额</div></div>
+    <div class="metric"><div class="value">38.9%</div><div class="label">1比索注单占比</div></div>
+    <div class="metric"><div class="value">97.3%</div><div class="label">复投率(≥2注)</div></div>
+    <div class="metric"><div class="value">5.0s</div><div class="label">中位局间间隔</div></div>
+    <div class="metric"><div class="value">352</div><div class="label">Sessions (10min)</div></div>
+  </div>
+</div>
+
+<!-- 4. Charts -->
+<div class="section">
+  <h2>📊 数据可视化</h2>
+  <h3>📈 投注分布 & GGR/RTP by Bucket</h3>
+  <div class="chart-box">
+    <img src="../charts/bet_distribution.png" style="max-width:100%;border-radius:12px;">
+    <div class="caption">四象限图表：投注额直方图 | 注码区间饼图 | 各区间 GGR 贡献 | 各区间 RTP 对比</div>
+  </div>
+  <h3 style="margin-top:20px;">🎲 策略信号 & 风险分层</h3>
+  <div class="chart-box">
+    <img src="../charts/strategy_signals.png" style="max-width:100%;border-radius:12px;">
+    <div class="caption">左：用户风险等级分布（P0-P4） | 右：策略信号用户数量统计</div>
+  </div>
+</div>
+
+<!-- 5. Bet Distribution -->
+<div class="section">
+  <h2>🎯 投注区间与注码结构</h2>
+  <table>
+    <tr><th>区间</th><th>注单数</th><th>用户数</th><th>流水</th><th>GGR</th><th>RTP</th></tr>
+    <tr><td>1</td><td>4,120</td><td>213</td><td>4,120</td><td>112</td><td>97.3%</td></tr><tr><td>2</td><td>1,537</td><td>101</td><td>3,074</td><td>184</td><td>94.0%</td></tr><tr><td>3</td><td>829</td><td>60</td><td>2,487</td><td>20</td><td>99.2%</td></tr><tr><td>5</td><td>1,823</td><td>80</td><td>9,115</td><td>299</td><td>96.7%</td></tr><tr><td>10</td><td>1,033</td><td>64</td><td>10,330</td><td>1,010</td><td>90.2%</td></tr><tr><td>20</td><td>692</td><td>34</td><td>13,840</td><td>-412</td><td>103.0%</td></tr><tr><td>21-49</td><td>202</td><td>14</td><td>6,060</td><td>1,056</td><td>82.6%</td></tr><tr><td>50</td><td>183</td><td>14</td><td>9,150</td><td>1,420</td><td>84.5%</td></tr><tr><td>80-200</td><td>164</td><td>10</td><td>17,080</td><td>1,996</td><td>88.3%</td></tr><tr><td>200+</td><td>1</td><td>1</td><td>300</td><td>-420</td><td>240.0%</td></tr>
+  </table>
+  <p style="margin-top:8px;color:#8899aa;">
+    1 比索注单: 4,120 笔 (38.9%) — 贡献活跃度和热度，但非 GGR 主力。需引导阶梯升注到 2/5/10。
+  </p>
+</div>
+
+<!-- 6. User Segments -->
+<div class="section">
+  <h2>👥 玩家价值分层</h2>
+  <table><tr><th>Segment</th><th>Users</th><th>Total Turnover</th><th>Total GGR</th></tr><tr><td>1比索高频</td><td>134</td><td>5463</td><td>284</td></tr><tr><td>固定中注码</td><td>95</td><td>47041</td><td>4064</td></tr><tr><td>中高注码</td><td>10</td><td>17299</td><td>190</td></tr><tr><td>高流水高RTP</td><td>8</td><td>1100</td><td>-98</td></tr><tr><td>其他</td><td>85</td><td>4653</td><td>825</td></tr></table>
+</div>
+
+<!-- 7. Strategy Signals -->
+<div class="section">
+  <h2>🎲 策略信号识别</h2>
+  <h3>🔴 马丁格尔 / 倍投信号 (Top 5)</h3>
+  <table><tr><th>User</th><th>Orders</th><th>M.Score</th><th>Turnover</th><th>RTP</th></tr><tr><td>lpx35wqr1</td><td>113</td><td>8</td><td>9625</td><td>93.6%</td></tr><tr><td>bingoplust1euuc</td><td>89</td><td>4</td><td>1144</td><td>86.2%</td></tr><tr><td>bingoplusn630aw</td><td>18</td><td>3</td><td>460</td><td>120.4%</td></tr><tr><td>bingoplusxzxiqa</td><td>201</td><td>2</td><td>1057</td><td>100.1%</td></tr><tr><td>bingoplusfscfry</td><td>126</td><td>3</td><td>1924</td><td>124.7%</td></tr></table>
+  <h3>📋 策略标签统计</h3>
+  <table>
+    <tr><th>策略类型</th><th>用户数</th><th>说明</th></tr>
+    <tr><td>固定注码 (Flat >80%)</td><td>293</td><td>机械重复点击，策略空间未释放</td></tr>
+    <tr><td>马丁格尔疑似 (≥2 signals)</td><td>10</td><td>亏损后接近翻倍，需设 exposure cap</td></tr>
+    <tr><td>追损信号 (≥2 signals)</td><td>14</td><td>连亏后短间隔升注，流失风险高</td></tr>
+    <tr><td>温和递进 (≥3 signals)</td><td>1</td><td>健康策略，应放大产品空间</td></tr>
+    <tr><td>高流水高RTP</td><td>8</td><td>需风控关注</td></tr>
+  </table>
+</div>
+
+<!-- 8. GGR/RTP -->
+<div class="section">
+  <h2>💰 输赢与 GGR 分析</h2>
+  <table>
+    <tr><th>指标</th><th>值</th></tr>
+    <tr><td>总派奖金额 (含本金)</td><td>70,291</td></tr>
+    <tr><td>平台 GGR (流水-派奖)</td><td>5,265</td></tr>
+    <tr><td>实际 RTP (派奖/流水)</td><td>93.03%</td></tr>
+    <tr><td>无派奖注单 (玩家输)</td><td>6,589</td></tr>
+    <tr><td>有派奖注单 (玩家赢)</td><td>3,995</td></tr>
+    <tr><td>最高单注派奖</td><td>720</td></tr>
+  </table>
+</div>
+
+<!-- 9. Risk -->
+<div class="section">
+  <h2>⚠️ 数学风控判断</h2>
+  <table>
+    <tr><th>风险层级</th><th>用户数</th><th>处理建议</th></tr>
+    <tr><td>P0 高风险</td><td>6</td><td>立即人工复核，检查数值漏洞</td></tr>
+    <tr><td>P1 重点观察</td><td>6</td><td>监控 session exposure</td></tr>
+    <tr><td>P2 健康高价值</td><td>0</td><td>释放策略空间</td></tr>
+    <tr><td>P3 低价值热度</td><td>56</td><td>引导升注</td></tr>
+    <tr><td>P4 普通</td><td>248</td><td>常规观察</td></tr>
+  </table>
+  <h3>Top 10 用户 (按流水)</h3>
+  <table><tr><th>Rank</th><th>User</th><th>Orders</th><th>Turnover</th><th>GGR</th><th>RTP</th><th>Risk</th></tr><tr><td>1</td><td>lpx35wqr1</td><td>113</td><td>9625</td><td>615</td><td>93.6%</td><td>P1</td></tr><tr><td>2</td><td>bingoplus08sofc</td><td>125</td><td>5210</td><td>1004</td><td>80.7%</td><td>P4</td></tr><tr><td>3</td><td>bingoplusijyw4k</td><td>126</td><td>2980</td><td>-56</td><td>101.9%</td><td>P4</td></tr><tr><td>4</td><td>bingoplusg2ltsn</td><td>48</td><td>2760</td><td>954</td><td>65.4%</td><td>P4</td></tr><tr><td>5</td><td>bingoplussndlzx</td><td>61</td><td>2510</td><td>470</td><td>81.3%</td><td>P4</td></tr><tr><td>6</td><td>lptjmmv7b</td><td>67</td><td>2448</td><td>378</td><td>84.6%</td><td>P4</td></tr><tr><td>7</td><td>bingoplussear5f</td><td>105</td><td>2100</td><td>-456</td><td>121.7%</td><td>P0</td></tr><tr><td>8</td><td>bingoplusfscfry</td><td>126</td><td>1924</td><td>-475</td><td>124.7%</td><td>P0</td></tr><tr><td>9</td><td>bingoplusop1wbr</td><td>30</td><td>1890</td><td>-350</td><td>118.5%</td><td>P0</td></tr><tr><td>10</td><td>bingoplus95hjfh</td><td>407</td><td>1685</td><td>-35</td><td>102.1%</td><td>P4</td></tr></table>
+</div>
+
+<!-- 10. Product Recommendations -->
+<div class="section">
+  <h2>💡 产品策略判断与明日行动建议</h2>
+  <h3>✅ 应放大的健康策略空间</h3>
+  <div class="action P2">
+    <b>温和递进 / 半压注引导：</b>1 名温和递进玩家 → 增加「一键升一档」「再投 50% 利润」按钮，Bonus 前展示「提高注码可放大收益」。
+  </div>
+  <h3>⚠️ 应谨慎控制的风险</h3>
+  <div class="action P1">
+    <b>马丁格尔风控：</b>10 名疑似倍投玩家 → 设 session exposure cap，不在连亏后推荐 x2，亏损 4-5 次后加入轻微冷却。
+  </div>
+  <div class="action P0">
+    <b>高 RTP 高流水用户：</b>8 名 → 复核是否存在策略套利，检查 Bonus 触发是否与高 RTP 相关。
+  </div>
+  <h3>📋 需补充的数据埋点</h3>
+  <div class="action P3">
+    余额前后、Bonus 等级/触发、Cashout 行为、下注方向/开奖结果 — 补齐后可升级为 A 级分析。
+  </div>
+</div>
+
+<div class="footer">
+  Generated by LS001 Strategy Analytics Operator | 2026-05-07 15:55:56<br>
+  Data source: LS001[05-06-26]_115318.csv | Grade: B
+</div>
+
+</div>
+</body>
+</html>
